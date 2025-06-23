@@ -11,19 +11,15 @@ import "./assets/css/xenon-core.css";
 import "./assets/css/xenon-components.css";
 import "./assets/css/xenon-skins.css";
 import "./assets/css/nav.css";
-// import "./assets/main.css";
-
-import { loadJs } from "./assets/js/app.js";
 
 const app = createApp(App);
 
 app.use(createPinia());
 
 router.afterEach((to, from, next) => {
-    console.log("to => ", to, "from => ", from, "next => ", next);
-    if (to.path == "/" && to.hash == "") {
-        loadJs();
-    }
+  console.log("to => ", to, "from => ", from, "next => ", next);
+  if (to.path == "/" && to.hash == "") {
+  }
 });
 
 app.use(router);
