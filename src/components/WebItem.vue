@@ -5,43 +5,41 @@
     </h4>
     <div class="row">
       <div class="col-sm-3" v-for="(web, idx) in item.web" :key="idx">
-        <div
-          class="xe-widget xe-conversations box2 label-info"
-          title=""
-          @click="openweb(web.url)"
-          data-toggle="tooltip"
-          data-placement="bottom"
-          :data-original-title="web.url"
-        >
-          <div class="xe-comment-entry">
-            <a class="xe-user-img">
-              <img :src="web.logo" class="lozad img-circle" width="40" />
-            </a>
-            <div class="xe-comment">
-              <a href="#" class="xe-user-name overflowClip_1">
-                <strong>{{ web.title }}</strong>
-              </a>
-              <p class="overflowClip_2">{{ web.desc }}</p>
-            </div>
-          </div>
-        </div>
+        <WebItemCard :item="web" />
       </div>
     </div>
     <br />
   </div>
 </template>
 
-<script>
+<script lang="ts">
+import type { IWebItemCard } from "./WebItemCard.vue";
+import WebItemCard from "./WebItemCard.vue";
+import type { PropType } from "vue";
+
+export type IWebItem = {
+  name: string;
+  en_name: string;
+  icon?: string;
+  web?: IWebItemCard[];
+  children?: IWebItem[];
+  is_hot?: boolean;
+};
+
 export default {
   name: "WebItem",
   props: {
-    item: Object,
-    transName: Function,
-  },
-  methods: {
-    openweb(url) {
-      window.open(url, "_blank");
+    item: {
+      required: true,
+      type: Object as PropType<IWebItem>,
     },
+    transName: {
+      required: true,
+      type: Function,
+    },
+  },
+  components: {
+    WebItemCard,
   },
 };
 </script>

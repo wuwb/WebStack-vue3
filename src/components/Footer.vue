@@ -2,12 +2,7 @@
   <footer class="main-footer sticky footer-type-1">
     <div class="footer-inner">
       <!-- 版权信息 -->
-      <div class="footer-text">
-        &copy; 2017-2019
-        <a href="#"><strong>WebStack</strong></a> 
-        design by <a href="http://viggoz.com" target="_blank"><strong>Viggo</strong></a>
-      </div>
-      
+      <div class="footer-text"></div>
       <div class="go-up">
         <a href="#" rel="go-top"><i class="fa-angle-up"></i></a>
       </div>
@@ -15,12 +10,14 @@
   </footer>
 </template>
 
-<script>
+<script lang="ts">
 export default {
-  name: 'Footer'
-}
+  name: "Footer",
+};
 </script>
 
-<style>
-
+<style scoped>
+footer.main-footer {
+  margin-top: 30px;
+}
 </style>

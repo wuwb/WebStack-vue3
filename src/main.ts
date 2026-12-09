@@ -12,6 +12,8 @@ import "./assets/css/xenon-components.css";
 import "./assets/css/xenon-skins.css";
 import "./assets/css/nav.css";
 
+import { loadJs } from "./assets/js/app";
+
 const app = createApp(App);
 
 app.use(createPinia());

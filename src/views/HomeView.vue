@@ -2,7 +2,9 @@
 import { reactive, ref } from 'vue'
 import WebItem from '../components/WebItem.vue'
 import Footer from '../components/Footer.vue'
-import itemsData from '../assets/data.json'
+import itemsData from '../assets/data.ts'
+import type { ILang } from "./DefaultView.vue";
+import type { IWebItem } from "../components/WebItem.vue";
 
 export default {
   name: 'Index',
@@ -12,8 +14,8 @@ export default {
   },
   data() {
     return {
-      items: reactive(itemsData),
-      lang: {},
+      items: itemsData as IWebItem[],
+      lang: {} as ILang,
       langList: [
         {
           key: 'zh',
@@ -25,15 +27,15 @@ export default {
           name: 'English',
           flag: './assets/images/flags/flag-us.png',
         },
-      ],
-    }
+      ] as ILang[],
+    };
   },
   created() {
-    this.lang = this.langList[0]
+    this.lang = this.langList[0];
   },
   methods: {
-    transName(webItem) {
-      return this.lang.key === 'en' ? webItem.en_name : webItem.name
+    transName(webItem: IWebItem) {
+      return this.lang.key === "en" ? webItem.en_name : webItem.name;
     },
   },
 }
@@ -146,8 +148,13 @@ export default {
           <WebItem :item="subItem" :transName="transName" />
         </div>
       </div>
-
       <Footer />
     </div>
   </div>
 </template>
+
+<style scoped>
+.sidebar-menu .main-menu a {
+  border: none;
+}
+</style>

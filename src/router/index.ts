@@ -1,5 +1,9 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
+import FrontendView from '../views/FrontendView.vue'
+import DesignView from '../views/DesignView.vue'
+import DefaultView from '../views/DefaultView.vue'
+
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -8,6 +12,25 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: HomeView
+    },
+    {
+      path: '/navs/default',
+      name: 'default',
+      // component: DefaultView,
+      component: () => import('../views/DefaultView.vue')
+
+    },
+    {
+      path: '/navs/frontend',
+      name: 'frontend',
+      // component: FrontendView,
+      component: () => import('../views/FrontendView.vue')
+    },
+    {
+      path: '/navs/design',
+      name: 'design',
+      // component: DesignView,
+      component: () => import('../views/DesignView.vue')
     },
     {
       path: '/about',

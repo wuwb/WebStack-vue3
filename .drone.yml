@@ -1,0 +1,82 @@
+kind: pipeline
+type: kubernetes
+name: default
+
+steps:
+  - name: restore-cache
+    image: drillster/drone-volume-cache
+    volumes:
+      # 这里使用了 volumes 属性，需要开启仓库受信任选项
+      - name: cache
+        path: /cache
+    settings:
+      # 从主机复制到容器
+      restore: true
+      # 需要缓存的文件
+      mount:
+        - ./.pnpm-store
+        - ./node_modules
+
+  - name: build
+    image: node:16-alpine
+    commands:
+      - npm config set registry http://mirrors.cloud.tencent.com/npm/
+      - npm install -g pnpm
+      - pnpm config set registry http://mirrors.cloud.tencent.com/npm/
+      - pnpm install
+      - pnpm run build
+
+  - name: rebuild-cache
+    image: drillster/drone-volume-cache
+    volumes:
+      - name: cache
+        path: /cache
+    settings:
+      rebuild: true
+      mount:
+        - ./.pnpm-store
+        - ./node_modules
+
+  - name: deploy
+    image: drillster/drone-rsync
+    settings:
+      repo: wenbin/nav
+      hosts:
+        - 118.24.105.97
+      port: 22
+      user: web
+      key:
+        from_secret: rsync_key
+      delete: true
+      source: ./build/
+      target: /srv/apps/nav
+      script:
+        - echo done
+
+  - name: send
+    image: plugins/webhook
+    settings:
+      urls: "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=b51057b5-964d-4202-9837-ac9047c4705b"
+      method: POST
+      content_type: application/json
+      headers:
+        - "Content-Type=application/json"
+      skip_verify: true
+      debug: true
+      template: |
+        {
+          "msgtype": "text",
+          "text": {
+            "content": "{{ repo.owner }} {{ repo.name }} {{ build.status }}"
+          }
+        }
+
+trigger:
+  branch:
+    - master
+
+volumes:
+  # 声明一个 Volume，对应主机的一个文件夹
+  - name: cache
+    host:
+      path: /tmp/cache
